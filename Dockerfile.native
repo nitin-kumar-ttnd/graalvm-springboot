@@ -1,0 +1,10 @@
+FROM scratch
+
+# Copy the native executable
+COPY target/graalvm-spring-demo /app
+
+# Expose port
+EXPOSE 8080
+
+# Run the native application
+ENTRYPOINT ["/app"]

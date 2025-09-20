@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  spring-demo-jvm:
+    build:
+      context: .
+      dockerfile: Dockerfile.jvm
+    ports:
+      - "8080:8080"
+    environment:
+      - JAVA_OPTS=-Xmx512m -Xms256m
+    container_name: spring-demo-jvm
+    restart: unless-stopped
+
+  spring-demo-native:
+    build:
+      context: .
+      dockerfile: Dockerfile.native
+    ports:
+      - "8081:8080"
+    container_name: spring-demo-native
+    restart: unless-stopped
+
+  # Optional: Add a load balancer to compare both versions
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - spring-demo-jvm
+      - spring-demo-native
+    container_name: spring-demo-nginx
+    restart: unless-stopped
